@@ -202,8 +202,7 @@ func (db *PebbleDB) DB() *pebble.DB {
 // Close implements DB.
 func (db *PebbleDB) Close() error {
 	// fmt.Println("PebbleDB.Close")
-	db.db.Close()
-	return nil
+	return db.db.Close()
 }
 
 // Print implements DB.

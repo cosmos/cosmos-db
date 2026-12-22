@@ -46,7 +46,7 @@ func (b *memDBBatch) Set(key, value []byte) error {
 		return errBatchClosed
 	}
 	b.size += len(key) + len(value)
-	b.ops = append(b.ops, operation{opTypeSet, key, value})
+	b.ops = append(b.ops, operation{opTypeSet, cp(key), cp(value)})
 	return nil
 }
 
@@ -59,7 +59,7 @@ func (b *memDBBatch) Delete(key []byte) error {
 		return errBatchClosed
 	}
 	b.size += len(key)
-	b.ops = append(b.ops, operation{opTypeDelete, key, nil})
+	b.ops = append(b.ops, operation{opTypeDelete, cp(key), nil})
 	return nil
 }
 
